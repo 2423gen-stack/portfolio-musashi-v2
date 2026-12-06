@@ -1,0 +1,13 @@
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+
+# Dependencies & Build artifacts
+node_modules/
+dist/
+.astro/
+
+# V2: 100MB超の元画像素材・ローカル一時ファイルを除外
+assets/origin/
+1件のWebP.zip

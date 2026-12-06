@@ -1,0 +1,300 @@
+---
+import '../styles/global.css';
+import { GORIN_SECTIONS } from '../data/gorin';
+---
+
+<!doctype html>
+<html lang="ja" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="西住 玄 (Gen Nishizumi) - Architectural Philosophy & Portfolio based on Miyamoto Musashi's The Book of Five Rings (五輪書)."
+    />
+    <link rel="canonical" href="https://gen-nishizumi.jp/" />
+    <meta property="og:title" content="西住 玄 | Gen Nishizumi" />
+    <meta
+      property="og:description"
+      content="西住 玄 (Gen Nishizumi) - Architectural Philosophy & Portfolio based on Miyamoto Musashi's The Book of Five Rings (五輪書)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gen-nishizumi.jp/" />
+    <meta property="og:image" content="https://gen-nishizumi.jp/images/kobokumeigekizu_q80.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>西住 玄 | Gen Nishizumi</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts & Resource Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Baskervville+SC&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GitHub Prefetch & Preconnect for Instant Navigation -->
+    <link rel="preconnect" href="https://github.com" />
+    <link rel="prefetch" href="https://github.com/2423gen-stack" as="document" />
+
+    <style>
+      /* Custom fine-tunings matching Figma specifications */
+      .font-kouzan {
+        font-family: 'Kouzan Gyousho', serif;
+      }
+      .font-baskerville {
+        font-family: 'Baskervville', serif;
+      }
+      .font-baskerville-sc {
+        font-family: 'Baskervville SC', serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#1a1918] min-h-screen flex items-center justify-center p-0 md:p-6 lg:p-10 font-baskerville-sc selection:bg-[#5e5e5e] selection:text-white">
+    <!-- Main Portfolio Canvas Card (LP-main: 1021x1124 ratio) -->
+    <main
+      id="LP-main"
+      class="w-full max-w-[1021px] min-h-[1124px] bg-[#e5ded0] shadow-2xl flex flex-col md:flex-row overflow-hidden relative"
+    >
+      <!-- Left Column: Suiboku Painting (fig-suiboku) -->
+      <section
+        id="fig-suiboku"
+        class="w-full md:w-[443px] md:min-w-[443px] h-[360px] md:h-auto min-h-full relative overflow-hidden bg-white flex-shrink-0"
+        aria-label="枯木鳴鵙図 (Koboku Meigekizu)"
+      >
+        <img
+          src="/images/kobokumeigekizu_q80.webp"
+          alt="宮本武蔵 筆『枯木鳴鵙図』(Shrike on a Withered Branch by Miyamoto Musashi)"
+          width="443"
+          height="1123"
+          fetchpriority="high"
+          class="w-full h-full object-cover object-top filter contrast-[1.03] select-none"
+          loading="eager"
+          decoding="async"
+        />
+        <!-- Subtle ink wash gradient overlay on edge -->
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-transparent via-transparent to-black/[0.03]"></div>
+      </section>
+
+      <!-- Right Column: Content Section (Right-section) -->
+      <section
+        id="Right-section"
+        class="flex-1 bg-[#e5ded0] px-6 sm:px-10 md:px-12 py-10 flex flex-col justify-between relative overflow-hidden"
+      >
+        <!-- Top: Hero Title Section (hero-title-section) -->
+        <header id="hero-title-section" class="text-center pt-2 pb-6 border-b border-[#363636]/10">
+          <h1 class="font-kouzan text-[60px] sm:text-[73px] text-[#5e5e5e] leading-none mb-3 tracking-wide">
+            西住 玄
+          </h1>
+          <p class="font-baskerville-sc text-[18px] sm:text-[20px] text-[#363636] tracking-[0.2em] uppercase">
+            Gen Nishizumi
+          </p>
+        </header>
+
+        <!-- Five Rings Navigation Tabs (地 · 水 · 火 · 風 · 空) -->
+        <nav
+          class="flex items-center justify-center gap-4 sm:gap-6 my-4 select-none"
+          aria-label="五輪の書 各巻切り替え"
+        >
+          {
+            GORIN_SECTIONS.map((sec, idx) => (
+              <button
+                type="button"
+                data-tab-target={sec.id}
+                class:list={[
+                  'gorin-tab font-kouzan text-2xl sm:text-3xl px-2 py-1 transition-all duration-300 relative',
+                  idx === 0
+                    ? 'text-[#212121] scale-110 active-tab font-bold'
+                    : 'text-[#8c857b] hover:text-[#454545]',
+                ]}
+                aria-label={`巻切り替え: ${sec.bookTitle}`}
+              >
+                {sec.kanji}
+                <span class="tab-indicator absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[1.5px] bg-[#212121] transition-opacity duration-300 opacity-0" />
+              </button>
+            ))
+          }
+        </nav>
+
+        <!-- Middle: Dynamic Five Rings Book Sections (Cross-fade Container) -->
+        <div id="gorin-viewport" class="relative my-auto min-h-[440px] flex items-center">
+          {
+            GORIN_SECTIONS.map((sec, idx) => (
+              <article
+                id={`${sec.id}-section`}
+                data-section={sec.id}
+                class:list={[
+                  'gorin-panel w-full transition-all duration-700 ease-in-out',
+                  idx === 0
+                    ? 'opacity-100 pointer-events-auto relative z-10 translate-y-0'
+                    : 'opacity-0 pointer-events-none absolute inset-0 z-0 translate-y-2',
+                ]}
+              >
+                <!-- Big Kanji Watermark / Header -->
+                <div class="flex items-baseline gap-4 mb-3">
+                  <span class="font-kouzan text-[88px] sm:text-[112px] text-[#5e5e5e] leading-none select-none">
+                    {sec.kanji}
+                  </span>
+                  <div class="flex-1">
+                    <h2 class="text-[17px] sm:text-[18px] text-[#4a4a4a] tracking-wide font-normal">
+                      {sec.bookTitle}
+                    </h2>
+                    <p class="text-[14px] sm:text-[16px] text-[#454545] tracking-normal mt-0.5 opacity-90">
+                      {sec.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Structured 3-Tier Essence -->
+                <div class="space-y-4 text-left">
+                  <!-- 1. Core Concept -->
+                  <div>
+                    <h3 class="text-[12px] sm:text-[13px] text-[#3d3d3d] uppercase tracking-[0.1em] font-semibold mb-1">
+                      Core Concept
+                    </h3>
+                    <p class="text-[14px] sm:text-[15px] md:text-[16px] text-[#454545] leading-relaxed">
+                      {sec.coreConcept}
+                    </p>
+                  </div>
+
+                  <!-- 2. Philosophy & Analogy -->
+                  <div>
+                    <h3 class="text-[12px] sm:text-[13px] text-[#3d3d3d] uppercase tracking-[0.1em] font-semibold mb-1">
+                      Philosophy & Analogy
+                    </h3>
+                    <p class="text-[14px] sm:text-[15px] md:text-[16px] text-[#454545] leading-relaxed">
+                      {sec.philosophyAnalogy}
+                    </p>
+                  </div>
+
+                  <!-- 3. Engineering Application -->
+                  <div>
+                    <h3 class="text-[12px] sm:text-[13px] text-[#3d3d3d] uppercase tracking-[0.1em] font-semibold mb-1">
+                      Engineering Application
+                    </h3>
+                    <p class="text-[14px] sm:text-[15px] md:text-[16px] text-[#454545] leading-relaxed">
+                      {sec.engineeringApplication}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <!-- Bottom: Contact & GitHub Footer (W5Y7lW group) -->
+        <footer
+          id="contact-section"
+          class="pt-6 pb-2 text-center border-t border-[#363636]/10 font-baskerville text-[12px] sm:text-[13px] text-[#212121] space-y-2"
+        >
+          <div>
+            <a
+              href="mailto:works@gen-nishizumi.jp"
+              class="hover:opacity-70 transition-opacity no-underline text-inherit"
+            >
+              works@gen-nishizumi.jp
+            </a>
+          </div>
+
+          <div class="pt-1">
+            <span class="block text-[#4a4a4a] text-[11px] uppercase tracking-wider mb-0.5">Github</span>
+            <a
+              id="github-link"
+              href="https://github.com/2423gen-stack"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="no-underline text-inherit hover:opacity-70 transition-opacity font-medium tracking-wide"
+            >
+              https://github.com/2423gen-stack
+            </a>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Superpower & Client-Side Interactive Logic (Zero Heavy Dependencies) -->
+    <script>
+      function setupGorinSwitcher() {
+        const tabs = document.querySelectorAll<HTMLButtonElement>('.gorin-tab');
+        const panels = document.querySelectorAll<HTMLElement>('.gorin-panel');
+        let currentIndex = 0;
+        let timer: number | null = null;
+        const autoAdvanceDelay = 8000; // 8 seconds per book
+
+        function activateSection(targetId: string) {
+          panels.forEach((panel) => {
+            if (panel.dataset.section === targetId) {
+              panel.classList.remove('opacity-0', 'pointer-events-none', 'absolute', 'translate-y-2');
+              panel.classList.add('opacity-100', 'pointer-events-auto', 'relative', 'translate-y-0', 'z-10');
+            } else {
+              panel.classList.remove('opacity-100', 'pointer-events-auto', 'relative', 'translate-y-0', 'z-10');
+              panel.classList.add('opacity-0', 'pointer-events-none', 'absolute', 'translate-y-2', 'z-0');
+            }
+          });
+
+          tabs.forEach((tab) => {
+            const isMatch = tab.dataset.tabTarget === targetId;
+            const indicator = tab.querySelector<HTMLElement>('.tab-indicator');
+            if (isMatch) {
+              tab.classList.add('text-[#212121]', 'scale-110', 'font-bold', 'active-tab');
+              tab.classList.remove('text-[#8c857b]');
+              if (indicator) indicator.classList.remove('opacity-0');
+            } else {
+              tab.classList.remove('text-[#212121]', 'scale-110', 'font-bold', 'active-tab');
+              tab.classList.add('text-[#8c857b]');
+              if (indicator) indicator.classList.add('opacity-0');
+            }
+          });
+        }
+
+        function nextSection() {
+          currentIndex = (currentIndex + 1) % tabs.length;
+          const targetId = tabs[currentIndex].dataset.tabTarget;
+          if (targetId) activateSection(targetId);
+        }
+
+        function resetTimer() {
+          if (timer) clearInterval(timer);
+          timer = window.setInterval(nextSection, autoAdvanceDelay);
+        }
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => {
+            currentIndex = index;
+            const targetId = tab.dataset.tabTarget;
+            if (targetId) activateSection(targetId);
+            resetTimer();
+          });
+        });
+
+        // Pause auto-advance on mouse hover
+        const mainCard = document.getElementById('LP-main');
+        if (mainCard) {
+          mainCard.addEventListener('mouseenter', () => {
+            if (timer) clearInterval(timer);
+          });
+          mainCard.addEventListener('mouseleave', () => {
+            resetTimer();
+          });
+        }
+
+        // Initialize first indicator
+        const firstTab = tabs[0];
+        if (firstTab) {
+          const indicator = firstTab.querySelector<HTMLElement>('.tab-indicator');
+          if (indicator) indicator.classList.remove('opacity-0');
+        }
+
+        resetTimer();
+      }
+
+      // Execute on DOM ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupGorinSwitcher);
+      } else {
+        setupGorinSwitcher();
+      }
+    </script>
+  </body>
+</html>

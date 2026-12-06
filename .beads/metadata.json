@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "musashi",
+  "project_id": "2f1569c4-2375-40c3-99b8-6c6ab2d2231c"
+}
