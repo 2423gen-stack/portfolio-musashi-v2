@@ -317,7 +317,7 @@ import { GORIN_SECTIONS } from '../data/gorin';
           const data = await res.json();
           if (data && data.status === 'ok') {
             const stress = Number(data.residual_stress).toFixed(5);
-            label.textContent = `Fortran S³ POCS · ${data.iterations} iters · stress ${stress} · ${data.elapsed_us} µs`;
+            label.textContent = `Fortran S³ POCS · ${data.iterations} iters · stress ${stress} · ${data.elapsed_us} us`;
           }
         } catch {
           // 静的プレビュー等で API 未接続時は待機表示のまま維持
