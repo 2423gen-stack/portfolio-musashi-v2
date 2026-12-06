@@ -68,10 +68,9 @@
 
 ---
 
-## 4. フロントエンド疎結合設計の注意点
-- フッターの `#fortran-telemetry-btn` クリック、または初期ロード時に `/api/quantum-bench?iterations=24` を非同期 `fetch` する。
-- 静的プレビュー等で `/api/` が存在しない環境でもエラーを出さず待機表示（`Fortran S³ Engine · Standby`）のまま外観を維持する。
-- **フォント注意**: フッターは `Baskervville SC`（スモールキャップス）を使用しており、`µ` グリフが存在しないため単位表記は **`us`** としている。
+## 4. フロントエンド設計の注意点
+- 五輪書オリジナル（[index.astro](file:///home/gen/Projects/gen-portfolio_musashiV2/src/pages/index.astro)）の引き算デザインを完全維持するため、フッターへの Fortran テレメトリ表示行は配置しない。
+- 裏側の `/api/health` および `/api/quantum-bench` エンドポイントは引き続きバックエンド API として独立稼働している。
 
 ---
 

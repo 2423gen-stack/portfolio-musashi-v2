@@ -209,17 +209,6 @@ import { GORIN_SECTIONS } from '../data/gorin';
               https://github.com/2423gen-stack
             </a>
           </div>
-
-          <div class="pt-2">
-            <button
-              id="fortran-telemetry-btn"
-              type="button"
-              class="text-[10px] text-[#7a7369] hover:text-[#363636] tracking-[0.12em] uppercase transition-colors cursor-pointer bg-transparent border-0 p-0"
-              title="Re-run Fortran S³ POCS Engine"
-            >
-              <span id="fortran-telemetry">Fortran S³ Engine · Standby</span>
-            </button>
-          </div>
         </footer>
       </section>
     </main>
@@ -305,33 +294,6 @@ import { GORIN_SECTIONS } from '../data/gorin';
         document.addEventListener('DOMContentLoaded', setupGorinSwitcher);
       } else {
         setupGorinSwitcher();
-      }
-
-      // 疎結合 Fortran バックエンドテレメトリ取得 (API 未接続時は優雅にフォールバック)
-      async function refreshFortranTelemetry() {
-        const label = document.getElementById('fortran-telemetry');
-        if (!label) return;
-        try {
-          const res = await fetch('/api/quantum-bench?iterations=24', { cache: 'no-store' });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.status === 'ok') {
-            const stress = Number(data.residual_stress).toFixed(5);
-            label.textContent = `Fortran S³ POCS · ${data.iterations} iters · stress ${stress} · ${data.elapsed_us} us`;
-          }
-        } catch {
-          // 静的プレビュー等で API 未接続時は待機表示のまま維持
-        }
-      }
-
-      const telemetryBtn = document.getElementById('fortran-telemetry-btn');
-      if (telemetryBtn) {
-        telemetryBtn.addEventListener('click', refreshFortranTelemetry);
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', refreshFortranTelemetry);
-      } else {
-        refreshFortranTelemetry();
       }
     </script>
   </body>
