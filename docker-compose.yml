@@ -1,0 +1,9 @@
+services:
+  musashi-portfolio-v2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: musashi-portfolio-v2
+    restart: unless-stopped
+    ports:
+      - "4322:80"
